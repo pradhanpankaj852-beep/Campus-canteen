@@ -42,7 +42,7 @@ class canteenDB:
     def __init__(self):
         self.conn = mysql.connector.connect(
             host = "localhost",
-            user = "root",
+            user = "USERNAME",
             password = "DB_PASSWORD",
             database = "canteen_db"
         )
