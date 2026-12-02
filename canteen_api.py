@@ -30,7 +30,7 @@ def view_all_orders():
             for row in rows
         ]
     finally:
-        db.close
+        db.close()
 
 @app.post("/orders", status_code = 201)
 def create_order(order: OrderRequest):
@@ -42,5 +42,23 @@ def create_order(order: OrderRequest):
         raise HTTPException(status_code=404, detail = str(e))
     except OrderValidationError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    finally:
+        db.close()
+
+
+@app.get("/menu")
+def menu_item():
+    db = canteenDB()
+    try:
+        rows = db.get_all_menu_items()
+        return[
+            {
+                "item_id": row[0],
+                "item_name": row[1],
+                "price": float(row[2]),
+                "stock": row[3]
+            }
+            for row in rows
+        ]
     finally:
         db.close()

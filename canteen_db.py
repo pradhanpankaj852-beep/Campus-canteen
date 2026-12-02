@@ -1,4 +1,5 @@
 import os
+import re
 import mysql.connector
 
 class StudentNotFoundError(Exception):
@@ -42,7 +43,7 @@ class canteenDB:
     def __init__(self):
         self.conn = mysql.connector.connect(
             host = "localhost",
-            user = "USERNAME",
+            user = "root",
             password = "DB_PASSWORD",
             database = "canteen_db"
         )
@@ -91,6 +92,16 @@ class canteenDB:
         self.cursor.execute(sql)
         rows = self.cursor.fetchall()
         return rows
+
+
+
+    def get_all_menu_items(self):
+        sql = "SELECT * FROM menu_items"
+        self.cursor.execute(sql)
+        rows = self.cursor.fetchall()
+        return rows
+        
+        
 
     def close(self):
         self.cursor.close()
