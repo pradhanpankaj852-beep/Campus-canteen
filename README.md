@@ -1,28 +1,50 @@
 # Campus Canteen Pre-Order API
 
-A relational backend service for campus canteen pre-ordering built with **Python (OOP)**, **MySQL**, and **FastAPI**.
+A RESTful backend service built with **Python, FastAPI, Pydantic, and MySQL** that lets students browse canteen menu items, place pre-orders, and track order records with relational data integrity.
 
-## Database Schema (3-Table Relational Design)
-```sql
-CREATE TABLE students (
-    student_id VARCHAR(10) PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    wallet_balance DECIMAL(10, 2) NOT NULL DEFAULT 0.00
-);
+---
 
-CREATE TABLE menu_items (
-    item_id INT AUTO_INCREMENT PRIMARY KEY,
-    item_name VARCHAR(100) NOT NULL,
-    price DECIMAL(10, 2) NOT NULL,
-    stock INT NOT NULL DEFAULT 0
-);
+## Key Features
 
-CREATE TABLE orders (
-    order_id INT AUTO_INCREMENT PRIMARY KEY,
-    student_id VARCHAR(10) NOT NULL,
-    item_id INT NOT NULL,
-    quantity INT NOT NULL,
-    total_price DECIMAL(10, 2) NOT NULL,
-    FOREIGN KEY (student_id) REFERENCES students(student_id),
-    FOREIGN KEY (item_id) REFERENCES menu_items(item_id)
-);
+- **Menu & Inventory Lookup:** Serves available campus canteen menu items and pricing through a dedicated `GET /menu` endpoint.
+- **Pre-Order Management:** Validates incoming order payloads (`OrderRequest`) with Pydantic and records multi-item customer orders in MySQL.
+- **Relational Data Integrity:** Connects menu items, customer orders, and order line items using normalized MySQL tables and `FOREIGN KEY` constraints.
+- **Order Tracking:** Retrieves active and past orders cleanly via `GET /orders`.
+- **Interactive API Docs:** Automatic request validation and live endpoint testing through Swagger UI (`/docs`).
+
+---
+
+## Tech Stack
+
+- **Backend:** Python, FastAPI, Pydantic, Uvicorn
+- **Database:** MySQL (Normalized Tables, Foreign Keys, SQL Reporting Queries)
+- **Tools:** Git, GitHub, Swagger / OpenAPI
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Summary | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/orders` | View All Orders | Retrieves all recorded canteen pre-orders |
+| `POST` | `/orders` | Create Order | Validates and creates a new customer pre-order (`OrderRequest`) |
+| `GET` | `/menu` | Menu Item | Fetches available canteen menu items and details |
+
+---
+
+## Screenshots
+
+### Swagger UI (`/docs`)
+![Swagger UI Endpoints](screenshots/swagger-ui.png)
+
+### Sample API Response (`GET /orders` or `GET /menu`)
+![API Response Output](screenshots/api-response.png)
+
+---
+
+## Local Setup & Installation
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/pradhanpankaj852-beep/campus-canteen-api.git](https://github.com/pradhanpankaj852-beep/campus-canteen-api.git)
+cd campus-canteen-api
