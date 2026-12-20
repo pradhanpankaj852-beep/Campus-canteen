@@ -88,10 +88,14 @@ class canteenDB:
         self.conn.commit()
 
     def get_all_orders(self):
-        sql = "SELECT o.order_id, s.name, m.item_name, o.quantity, o.total_price FROM orders o INNER JOIN students s ON s.student_id = o.student_id INNER JOIN menu_items m ON m.item_id = o.item_id;"
-        self.cursor.execute(sql)
-        rows = self.cursor.fetchall()
-        return rows
+        query = """
+            SELECT o.order_id, o.student_id, m.item_name, o.quantity, o.total_price
+            FROM orders o
+            JOIN menu m ON o.item_id = m.item_id
+            ORDER BY o.order_id DESC
+        """
+        self.cursor.execute(query)
+        return self.cursor.fetchall()
 
 
 
