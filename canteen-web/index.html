@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Canteen — Pre-Order Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <h1>Campus Canteen</h1>
+        <p>Browse today's menu, pre-order your meal, and skip the queue.</p>
+      </div>
+      <div class="group-bar">
+        <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <!-- Action Card (Tabbed) -->
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="Canteen Actions">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="order">
+          Place Order
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="menu">
+          Live Menu
+        </button>
+      </div>
+
+      <!-- Place Order Form -> POST /orders -->
+      <form id="order-form" class="tab-panel active" data-panel="order">
+        <div class="form-grid">
+          <div class="field">
+            <label for="student-id">Student ID</label>
+            <input id="student-id" type="text" placeholder="e.g. 25CO81" required />
+          </div>
+          <div class="field">
+            <label for="item-id">Select Item</label>
+            <select id="item-id" required>
+              <option value="">Loading menu items...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input id="quantity" type="number" min="1" value="1" required />
+          </div>
+          <div class="field">
+            <label>Estimated Total</label>
+            <div id="est-total" class="est-box">₹0.00</div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Place Pre-Order</button>
+          <span id="order-status" class="status-msg" role="status"></span>
+        </div>
+      </form>
+
+      <!-- Live Menu Table -> GET /menu -->
+      <div class="tab-panel" data-panel="menu">
+        <p class="section-sub">Real-time item availability and pricing.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Item</th>
+                <th class="num">Price</th>
+                <th class="num">Stock</th>
+              </tr>
+            </thead>
+            <tbody id="menu-body">
+              <tr>
+                <td colspan="4" class="empty-state">Loading menu...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Orders Card -> GET /orders -->
+    <section class="card">
+      <h2 class="section-title">Recent Orders</h2>
+      <p class="section-sub">All recorded pre-orders from the canteen.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Student ID</th>
+              <th>Item</th>
+              <th class="num">Qty</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body">
+            <tr>
+              <td colspan="5" class="empty-state">Loading orders...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

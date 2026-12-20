@@ -1,13 +1,23 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(title = "Campus Canteen Pre-Order API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 from canteen_db import(
     canteenDB,
     StudentNotFoundError,
     ItemNotFoundError,
     OrderValidationError,
 )
-
-app = FastAPI(title = "Campus Canteen Pre-Order API")
 
 class OrderRequest(BaseModel):
     student_id: str
